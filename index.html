@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brilla Fit - Sentite Fuerte</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#fff5f8;color:#4a2c3a}
+  header{background:linear-gradient(135deg,#ff5e8a,#ff9a5a);color:white;padding:50px 20px;text-align:center;border-radius:0 0 40px 40px}
+  header h1{font-size:42px;line-height:1}
+  header p{margin-top:12px;font-size:18px;opacity:.95}
+  .btn{background:white;color:#ff5e8a;border:none;padding:14px 28px;border-radius:30px;font-weight:800;font-size:16px;margin-top:20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+  .container{max-width:900px;margin:auto;padding:20px}
+  .card{background:white;border-radius:24px;padding:22px;margin:18px 0;box-shadow:0 10px 30px rgba(255,94,138,.12);border:1px solid #ffe0e8}
+  .card h2{color:#ff5e8a;margin-bottom:10px}
+  .card p{line-height:1.6;color:#666}
+  .ejercicios{display:grid;gap:12px;margin-top:15px}
+  .ej{background:#fff0f4;padding:14px;border-radius:16px;display:flex;justify-content:space-between;align-items:center}
+  .ej b{font-size:16px}
+  .ej span{background:#ff5e8a;color:white;padding:6px 12px;border-radius:20px;font-size:13px}
+  #timer{font-size:55px;text-align:center;font-weight:900;color:#ff5e8a;margin:15px 0}
+  #frase{background:#4a2c3a;color:white;padding:20px;border-radius:20px;text-align:center;font-size:19px;font-style:italic}
+  .comida{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .comida div{background:#fff0f4;padding:12px 14px;border-radius:14px;flex:1;min-width:140px;text-align:center}
+  footer{text-align:center;padding:30px;color:#999;font-size:14px}
+  input{width:100%;padding:13px;border-radius:14px;border:2px solid #ffd0dd;margin:8px 0;font-size:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-size:40px">💪✨</div>
+  <h1>BRILLA FIT</h1>
+  <p>No es por ser flaca, es por sentirte fuerte.<br>Rutinas en casa, sin vergüenza y sin gimnasio.</p>
+  <button class="btn" onclick="document.getElementById('rutina').scrollIntoView({behavior:'smooth'})">EMPEZAR HOY 💖</button>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>✨ Tu frase de hoy</h2>
+    <div id="frase">Apretá el botón y recibí tu motivación</div>
+    <button class="btn" style="background:#ff5e8a;color:white;width:100%" onclick="nuevaFrase()">Dame motivación</button>
+  </div>
+
+  <div class="card" id="rutina">
+    <h2>🔥 Rutina de 10 minutos - Sin saltos</h2>
+    <p>Para las que recién empiezan. Hacé cada ejercicio y descansá cuando lo necesites.</p>
+    <div id="timer">10:00</div>
+    <button class="btn" style="background:#ff5e8a;color:white;width:100%" onclick="empezarTimer()">▶ EMPEZAR RUTINA</button>
+    <div class="ejercicios">
+      <div class="ej"><b>1. Marcha en el lugar</b><span>1 min</span></div>
+      <div class="ej"><b>2. Sentadillas despacio</b><span>10 veces</span></div>
+      <div class="ej"><b>3. Rodillas arriba</b><span>10 x lado</span></div>
+      <div class="ej"><b>4. Puente de glúteos</b><span>12 veces</span></div>
+      <div class="ej"><b>5. Abdominales paradas</b><span>10 x lado</span></div>
+    </div>
+    <p style="margin-top:12px">Repetí todo 2 veces. ¡Ya está! Lo hiciste.</p>
+  </div>
+
+  <div class="card">
+    <h2>🥗 Comé rico, sin dieta loca</h2>
+    <p>3 cambios chiquitos que cambian todo:</p>
+    <div class="comida">
+      <div>💧<br><b>Tomá más agua</b><br>2 litros por día</div>
+      <div>🥦<br><b>Sumá verdura</b><br>En almuerzo y cena</div>
+      <div>🍫<br><b>Sin prohibir</b><br>Comé lo dulce con calma</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💌 Uníte al reto de 7 días</h2>
+    <p>Dejanos tu nombre y te mandamos la rutina de mañana.</p>
+    <input type="text" id="nombre" placeholder="Tu nombre">
+    <button class="btn" style="background:#ff5e8a;color:white;width:100%" onclick="unirse()">¡YO ME SUMO!</button>
+    <p id="mensaje" style="text-align:center;margin-top:12px;font-weight:bold;color:#ff5e8a"></p>
+  </div>
+
+</div>
+
+<footer>Hecho con amor para vos 💖 - Brilla Fit © 2026</footer>
+
+<script>
+const frases = [
+  "No tenés que ser perfecta, solo tenés que empezar.",
+  "Tu cuerpo de hoy te está llevando a tu cuerpo de mañana.",
+  "10 minutos para vos valen más que 0 minutos de excusas.",
+  "No te compares, vos estás en tu propio camino.",
+  "Sos más fuerte de lo que creés. Hoy lo vas a demostrar.",
+  "La que empieza hoy, en un mes agradece haber empezado."
+];
+function nuevaFrase(){
+  document.getElementById('frase').innerText = frases[Math.floor(Math.random()*frases.length)];
+}
+let segundos = 600;
+let intervalo;
+function empezarTimer(){
+  clearInterval(intervalo);
+  segundos = 600;
+  intervalo = setInterval(()=>{
+    segundos--;
+    let m = Math.floor(segundos/60);
+    let s = segundos % 60;
+    document.getElementById('timer').innerText = m + ":" + (s<10?"0"+s:s);
+    if(segundos<=0){ clearInterval(intervalo); alert("¡LO LOGRASTE! Terminaste tu rutina 💪✨"); }
+  },1000);
+}
+function unirse(){
+  let n = document.getElementById('nombre').value;
+  if(n==""){ document.getElementById('mensaje').innerText = "Escribí tu nombre primero 💖"; return; }
+  document.getElementById('mensaje').innerText = "¡Bienvenida, "+n+"! Ya estás en el reto. ¡Nos vemos mañana! ✨";
+}
+nuevaFrase();
+</script>
+</body>
+</html>
