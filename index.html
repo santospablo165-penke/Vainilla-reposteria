@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vainilla - Pastelería Artesanal | Maipú, Mendoza</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#fff9f5; color:#3a2a2a; }
+header { background:#ff8fab; color:white; padding:15px; text-align:center; position:sticky; top:0; z-index:10; }
+header h1 { font-size:28px; letter-spacing:2px; }
+header p { font-size:13px; }
+nav { background:white; display:flex; justify-content:center; gap:15px; padding:10px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+nav button { border:none; background:#ffe5ec; padding:8px 14px; border-radius:20px; cursor:pointer; font-weight:bold; }
+nav button.active { background:#ff8fab; color:white; }
+.hero { position:relative; text-align:center; }
+.hero img { width:100%; height:380px; object-fit:cover; display:block; }
+.hero-text { position:absolute; bottom:20px; left:0; right:0; background:rgba(0,0,0,.55); color:white; padding:15px; }
+.hero-text h2 { font-size:26px; }
+.hero-text p { font-size:14px; margin:5px 0 10px; }
+.btn { display:inline-block; background:#25D366; color:white; padding:10px 18px; border-radius:25px; text-decoration:none; font-weight:bold; }
+section { padding:20px 15px; max-width:900px; margin:auto; }
+h2.titulo { text-align:center; margin-bottom:15px; color:#c9184a; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.card { background:white; border-radius:15px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+.card img { width:100%; height:180px; object-fit:cover; background:#eee; }
+.card div { padding:10px; }
+.card h3 { font-size:16px; }
+.card p { font-size:13px; color:#666; margin:4px 0; }
+.precio { color:#c9184a; font-weight:bold; }
+.card button { width:100%; margin-top:8px; padding:8px; border:none; background:#ff8fab; color:white; border-radius:10px; font-weight:bold; cursor:pointer; }
+#pedido { background:white; border-radius:15px; padding:15px; margin-top:20px; }
+#pedido ul { list-style:none; margin:10px 0; }
+#pedido li { padding:6px 0; border-bottom:1px solid #eee; font-size:14px; }
+footer { background:#3a2a2a; color:white; text-align:center; padding:20px; margin-top:20px; font-size:13px; }
+.wsp { position:fixed; bottom:20px; right:20px; background:#25D366; color:white; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; text-decoration:none; box-shadow:0 4px 15px rgba(0,0,0,.3); }
+@media (max-width:500px){ .grid{ grid-template-columns:1fr; } .hero img{ height:300px; } }
+</style>
+</head>
+<body>
+
+<header>
+<h1>VAINILLA</h1>
+<p>Pastelería Artesanal • Maipú - Mendoza</p>
+</header>
+
+<nav>
+<button class="active" onclick="filtrar('todo',this)">Todo</button>
+<button onclick="filtrar('pan',this)">Panes</button>
+<button onclick="filtrar('dulce',this)">Dulces</button>
+<button onclick="filtrar('torta',this)">Tortas</button>
+</nav>
+
+<div class="hero">
+<img src="portada.jpg" alt="Vainilla Pastelería">
+<div class="hero-text">
+<h2>Hecho con amor, hecho en casa</h2>
+<p>Panes, budines, tortas y desayunos en Maipú</p>
+<a class="btn" href="https://wa.me/5492610000000?text=Hola%20Vainilla!%20Quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
+</div>
+</div>
+
+<section>
+<h2 class="titulo">Nuestros Productos</h2>
+<div class="grid" id="productos">
+
+<div class="card" data-cat="pan">
+<img src="foto2.jpg" alt="Pan Integral">
+<div><h3>Pan Integral</h3><p>Pan casero integral, ideal para todos los días.</p><p class="precio">$4.500</p><button onclick="agregar('Pan Integral - $4500')">Agregar</button></div>
+</div>
+
+<div class="card" data-cat="pan">
+<img src="foto3.jpg" alt="Pan Integral de cerca">
+<div><h3>Pan Integral Especial</h3><p>Con semillas, crocante y esponjoso.</p><p class="precio">$5.000</p><button onclick="agregar('Pan Integral Especial - $5000')">Agregar</button></div>
+</div>
+
+<div class="card" data-cat="dulce">
+<img src="foto4.jpg" alt="Desayuno">
+<div><h3>Box Desayuno / Merienda</h3><p>Box con budín, alfajores, scones y más.</p><p class="precio">$15.000</p><button onclick="agregar('Box Desayuno - $15000')">Agregar</button></div>
+</div>
+
+<div class="card" data-cat="dulce">
+<img src="foto5.jpg" alt="Budines">
+<div><h3>Budín Casero</h3><p>Budín de vainilla, limón o chocolate.</p><p class="precio">$6.500</p><button onclick="agregar('Budín Casero - $6500')">Agregar</button></div>
+</div>
+
+<div class="card" data-cat="dulce">
+<img src="foto6.jpg" alt="Variedad Budines">
+<div><h3>Variedad de Budines</h3><p>Probá todas las variedades.</p><p class="precio">$6.500</p><button onclick="agregar('Variedad Budines - $6500')">Agregar</button></div>
+</div>
+
+<div class="card" data-cat="torta">
+<img src="foto7.jpg" alt="Torta Gino">
+<div><h3>Torta Gino</h3><p>Torta personalizada a pedido.</p><p class="precio">A consultar</p><button onclick="agregar('Torta Gino')">Agregar</button></div>
+</div>
+
+<div class="card" data-cat="torta">
+<img src="foto8.jpg" alt="Torta Guada">
+<div><h3>Torta Guada</h3><p>Torta personalizada a pedido.</p><p class="precio">A consultar</p><button onclick="agregar('Torta Guada')">Agregar</button></div>
+</div>
+
+<div class="card" data-cat="torta">
+<img src="foto9.jpg" alt="Pan Dulce">
+<div><h3>Pan Dulce Navideño</h3><p>Con frutas, chips y mucho amor.</p><p class="precio">$9.000</p><button onclick="agregar('Pan Dulce - $9000')">Agregar</button></div>
+</div>
+
+</div>
+
+<div id="pedido">
+<h3>🛒 Tu Pedido</h3>
+<ul id="lista"></ul>
+<p id="vacio">Todavía no agregaste nada.</p>
+<a id="btnWsp" class="btn" style="display:none" href="#" target="_blank">Enviar pedido por WhatsApp</a>
+<button onclick="vaciar()" style="margin-top:10px; border:none; background:none; color:#999; text-decoration:underline;">Vaciar pedido</button>
+</div>
+</section>
+
+<footer>
+<p><b>VAINILLA - Pastelería Artesanal</b><br>Maipú, Mendoza, Argentina<br>Pedidos por WhatsApp • Se retira por Maipú</p>
+<p style="margin-top:10px; opacity:.6;">© 2026 Vainilla - Hecho por Pablo</p>
+</footer>
+
+<a class="wsp" href="https://wa.me/5492610000000">💬</a>
+
+<script>
+let carrito = [];
+function filtrar(cat, btn){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = (cat==='todo' || c.dataset.cat===cat) ? 'block' : 'none';
+  });
+}
+function agregar(prod){
+  carrito.push(prod);
+  actualizar();
+}
+function vaciar(){
+  carrito = [];
+  actualizar();
+}
+function actualizar(){
+  let lista = document.getElementById('lista');
+  let vacio = document.getElementById('vacio');
+  let btn = document.getElementById('btnWsp');
+  lista.innerHTML = '';
+  if(carrito.length===0){
+    vacio.style.display='block';
+    btn.style.display='none';
+  } else {
+    vacio.style.display='none';
+    btn.style.display='inline-block';
+    carrito.forEach(p=>{
+      let li = document.createElement('li');
+      li.textContent = '• ' + p;
+      lista.appendChild(li);
+    });
+    let texto = 'Hola Vainilla! Quiero pedir:%0A' + carrito.map(p=>'- '+p).join('%0A');
+    btn.href = 'https://wa.me/5492610000000?text=' + texto;
+  }
+}
+</script>
+</body>
+</html>
