@@ -10,184 +10,107 @@ body{background:#fff9f5;color:#3a2a2a;overflow-x:hidden}
 header{background:linear-gradient(90deg,#ff8fab,#ffb3c6);color:white;padding:18px;text-align:center;position:sticky;top:0;z-index:20;box-shadow:0 4px 15px rgba(0,0,0,.15)}
 header h1{font-size:30px;letter-spacing:3px;animation:latido 2s infinite}
 @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-header p{font-size:13px;opacity:.9}
 .buscar{margin:12px auto 0;max-width:400px;display:flex;background:white;border-radius:25px;overflow:hidden;padding:3px}
 .buscar input{flex:1;border:none;outline:none;padding:10px 14px}
 .buscar span{padding:10px}
 nav{display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap;background:white;position:sticky;top:78px;z-index:15}
 nav button{border:none;background:#ffe5ec;padding:9px 16px;border-radius:20px;cursor:pointer;font-weight:bold;transition:.3s}
-nav button:hover{transform:translateY(-2px)}
 nav button.active{background:#ff4d6d;color:white;transform:scale(1.05)}
 .hero{position:relative;text-align:center}
 .hero img{width:100%;height:380px;object-fit:cover;display:block}
-.hero-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:white;padding:40px 15px 20px;animation:subir .8s ease}
-@keyframes subir{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:white;padding:40px 15px 20px}
 .hero-text h2{font-size:27px}
-.hero-text p{margin:6px 0 12px}
-.btn{display:inline-block;background:#25D366;color:white;padding:11px 20px;border-radius:25px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:.3s}
-.btn:active{transform:scale(.95)}
+.btn{display:inline-block;background:#25D366;color:white;padding:11px 20px;border-radius:25px;text-decoration:none;font-weight:bold}
 section{padding:20px 15px;max-width:900px;margin:auto}
-.titulo{text-align:center;color:#c9184a;margin-bottom:5px}
+.titulo{text-align:center;color:#c9184a}
 .sub{text-align:center;color:#888;font-size:13px;margin-bottom:15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.08);transition:.3s;animation:aparecer .5s ease both;position:relative}
-@keyframes aparecer{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes aparecer{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 .card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(255,77,109,.25)}
-.card img{width:100%;height:190px;object-fit:cover;background:#f1f1f1;transition:.4s}
-.card:hover img{transform:scale(1.06)}
-.fav{position:absolute;top:10px;right:10px;background:white;width:36px;height:36px;border-radius:50%;border:none;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.card img{width:100%;height:190px;object-fit:cover;background:#f1f1f1}
+.fav{position:absolute;top:10px;right:10px;background:white;width:36px;height:36px;border-radius:50%;border:none;font-size:18px;cursor:pointer}
 .fav.activo{background:#ff4d6d;color:white}
 .card div{padding:12px}
 .card h3{font-size:16px}
 .card p{font-size:13px;color:#666;margin:4px 0}
 .precio{color:#c9184a;font-weight:bold;font-size:16px}
-.card button.add{width:100%;margin-top:8px;padding:10px;border:none;background:linear-gradient(90deg,#ff8fab,#ff4d6d);color:white;border-radius:12px;font-weight:bold;cursor:pointer;transition:.2s}
-.card button.add:active{transform:scale(.96)}
+.card button.add{width:100%;margin-top:8px;padding:10px;border:none;background:linear-gradient(90deg,#ff8fab,#ff4d6d);color:white;border-radius:12px;font-weight:bold;cursor:pointer}
 #pedido{background:white;border-radius:18px;padding:16px;margin-top:20px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
 #pedido li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
 #pedido li button{background:#ffe5ec;border:none;padding:4px 8px;border-radius:8px}
-.total{font-weight:bold;text-align:right;margin:10px 0;font-size:16px}
+.total{font-weight:bold;text-align:right;margin:10px 0}
 footer{background:#3a2a2a;color:white;text-align:center;padding:22px;margin-top:20px;font-size:13px}
-.wsp{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 5px 18px rgba(0,0,0,.3);z-index:30;animation:latido 2s infinite}
-#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%) translateY(20px);background:#3a2a2a;color:white;padding:10px 18px;border-radius:25px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:40;white-space:nowrap}
-#toast.mostrar{opacity:1;transform:translateX(-50%) translateY(0)}
+.wsp{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:30}
+#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#3a2a2a;color:white;padding:10px 18px;border-radius:25px;font-size:14px;opacity:0;transition:.3s;z-index:40}
+#toast.mostrar{opacity:1}
 @media(max-width:500px){.grid{grid-template-columns:1fr}.hero img{height:300px}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>VAINILLA 🍰</h1>
 <p>Repostería Artesanal • Maipú - Mendoza</p>
 <div class="buscar"><input id="buscador" placeholder="Buscar pan, budín, torta..." oninput="buscar()"><span>🔍</span></div>
 </header>
-
 <nav>
 <button class="active" onclick="filtrar('todo',this)">✨ Todo</button>
 <button onclick="filtrar('pan',this)">🍞 Panes</button>
 <button onclick="filtrar('dulce',this)">🧁 Dulces</button>
 <button onclick="filtrar('torta',this)">🎂 Tortas</button>
 </nav>
-
 <div class="hero">
-<img src="portada.jpg" alt="Vainilla">
-<div class="hero-text">
-<h2>Hecho con amor, hecho en casa</h2>
-<p>Panes, budines, tortas y desayunos en Maipú</p>
-<a class="btn" href="https://wa.me/5492610000000?text=Hola%20Vainilla!%20Quiero%20pedir">Pedir por WhatsApp 💬</a>
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=80" alt="Vainilla">
+<div class="hero-text"><h2>Hecho con amor, hecho en casa</h2><p>Panes, budines, tortas y desayunos en Maipú</p><a class="btn" href="https://wa.me/5492610000000?text=Hola%20Vainilla!%20Quiero%20pedir">Pedir por WhatsApp 💬</a></div>
 </div>
-</div>
-
 <section>
 <h2 class="titulo">Nuestros Productos</h2>
-<p class="sub" id="contador">8 productos • Tocá ❤️ para guardar favoritos</p>
+<p class="sub" id="contador"></p>
 <div class="grid" id="productos"></div>
-
 <div id="pedido">
 <h3>🛒 Tu Pedido <span id="cant">0</span></h3>
 <ul id="lista"></ul>
-<p id="vacio">Todavía no agregaste nada. Tocá Agregar y se arma acá.</p>
+<p id="vacio">Todavía no agregaste nada.</p>
 <p class="total" id="total"></p>
 <a id="btnWsp" class="btn" style="display:none" href="#" target="_blank">Enviar pedido por WhatsApp</a><br>
-<button onclick="vaciar()" style="margin-top:10px;border:none;background:none;color:#999;text-decoration:underline;cursor:pointer">Vaciar pedido</button>
+<button onclick="vaciar()" style="margin-top:10px;border:none;background:none;color:#999;text-decoration:underline">Vaciar pedido</button>
 </div>
 </section>
-
-<footer>
-<p><b>VAINILLA - Repostería Artesanal</b><br>Maipú, Mendoza, Argentina<br>Pedidos por WhatsApp • Se retira por Maipú</p>
-<p style="margin-top:10px;opacity:.6">© 2026 Vainilla - Hecho por Pablo</p>
-</footer>
-
+<footer><p><b>VAINILLA - Repostería Artesanal</b><br>Maipú, Mendoza, Argentina<br>Pedidos por WhatsApp • Se retira por Maipú</p><p style="margin-top:10px;opacity:.6">© 2026 Vainilla - Hecho por Pablo</p></footer>
 <a class="wsp" href="https://wa.me/5492610000000">💬</a>
 <div id="toast"></div>
-
 <script>
 const productos = [
-{nombre:"Pan Integral",cat:"pan",desc:"Pan casero integral, ideal para todos los días.",precio:4500,img:"foto2.jpg"},
-{nombre:"Pan Integral Especial",cat:"pan",desc:"Con semillas, crocante y esponjoso.",precio:5000,img:"foto3.jpg"},
-{nombre:"Box Desayuno / Merienda",cat:"dulce",desc:"Box con budín, alfajores, scones y más.",precio:15000,img:"foto4.jpg"},
-{nombre:"Budín Casero",cat:"dulce",desc:"Budín de vainilla, limón o chocolate.",precio:6500,img:"foto5.jpg"},
-{nombre:"Variedad de Budines",cat:"dulce",desc:"Probá todas las variedades.",precio:6500,img:"foto6.jpg"},
-{nombre:"Torta Gino",cat:"torta",desc:"Torta personalizada a pedido.",precio:0,img:"foto7.jpg"},
-{nombre:"Torta Guada",cat:"torta",desc:"Torta personalizada a pedido.",precio:0,img:"foto8.jpg"},
-{nombre:"Pan Dulce Navideño",cat:"torta",desc:"Con frutas, chips y mucho amor.",precio:9000,img:"foto9.jpg"},
+{nombre:"Pan Integral",cat:"pan",desc:"Pan casero integral, ideal para todos los días.",precio:4500,img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80"},
+{nombre:"Pan Integral con Semillas",cat:"pan",desc:"Crocante por fuera, esponjoso por dentro.",precio:5000,img:"https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800&q=80"},
+{nombre:"Box Desayuno / Merienda",cat:"dulce",desc:"Box con budín, alfajores, scones y más.",precio:15000,img:"https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=800&q=80"},
+{nombre:"Budín Casero",cat:"dulce",desc:"Budín de vainilla, limón o chocolate.",precio:6500,img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&q=80"},
+{nombre:"Budines Variados",cat:"dulce",desc:"Probá todas las variedades, marmolado y limón.",precio:6500,img:"https://images.unsplash.com/photo-1568254183919-78a4f8a2877e?w=800&q=80"},
+{nombre:"Torta Gino",cat:"torta",desc:"Torta personalizada a pedido, chocolate y dulce.",precio:0,img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80"},
+{nombre:"Torta Guada",cat:"torta",desc:"Torta personalizada, vainilla y frutilla.",precio:0,img:"https://images.unsplash.com/photo-1562777717-dc6984f65a63?w=800&q=80"},
+{nombre:"Pan Dulce Navideño",cat:"torta",desc:"Con frutas, chips y mucho amor.",precio:9000,img:"https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=800&q=80"},
 ];
-let carrito = [];
-let filtroActual = 'todo';
-let favoritos = new Set();
-
+let carrito=[]; let filtroActual='todo'; let favoritos=new Set();
 function mostrar(){
-  let cont = document.getElementById('productos');
-  let texto = document.getElementById('buscador').value.toLowerCase();
-  cont.innerHTML = '';
-  let filtrados = productos.filter(p => (filtroActual==='todo' || p.cat===filtroActual) && p.nombre.toLowerCase().includes(texto));
-  document.getElementById('contador').textContent = filtrados.length + ' productos encontrados';
+  let cont=document.getElementById('productos');
+  let texto=document.getElementById('buscador').value.toLowerCase();
+  cont.innerHTML='';
+  let filtrados=productos.filter(p=>(filtroActual==='todo'||p.cat===filtroActual)&&p.nombre.toLowerCase().includes(texto));
+  document.getElementById('contador').textContent=filtrados.length+' productos encontrados';
   filtrados.forEach((p,i)=>{
-    let div = document.createElement('div');
-    div.className='card';
-    div.style.animationDelay = (i*0.08)+'s';
-    div.innerHTML = `
-      <button class="fav ${favoritos.has(p.nombre)?'activo':''}" onclick="fav('${p.nombre}',this)">${favoritos.has(p.nombre)?'❤️':'🤍'}</button>
-      <img src="${p.img}" onerror="this.src='portada.jpg'">
-      <div><h3>${p.nombre}</h3><p>${p.desc}</p><p class="precio">${p.precio? '$'+p.precio.toLocaleString('es-AR') : 'A consultar'}</p>
-      <button class="add" onclick="agregar('${p.nombre}',${p.precio})">+ Agregar al pedido</button></div>`;
+    let div=document.createElement('div'); div.className='card'; div.style.animationDelay=(i*0.08)+'s';
+    div.innerHTML=`<button class="fav ${favoritos.has(p.nombre)?'activo':''}" onclick="fav('${p.nombre}',this)">${favoritos.has(p.nombre)?'❤️':'🤍'}</button><img src="${p.img}"><div><h3>${p.nombre}</h3><p>${p.desc}</p><p class="precio">${p.precio?'$'+p.precio.toLocaleString('es-AR'):'A consultar'}</p><button class="add" onclick="agregar('${p.nombre}',${p.precio})">+ Agregar al pedido</button></div>`;
     cont.appendChild(div);
   });
-  if(filtrados.length===0) cont.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:20px">No encontré nada con ese nombre 😢<br>Probá con pan, budín o torta</p>';
 }
-function filtrar(cat,btn){
-  filtroActual=cat;
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  mostrar();
-}
-function buscar(){ mostrar(); }
-function fav(nombre,btn){
-  if(favoritos.has(nombre)){ favoritos.delete(nombre); btn.textContent='🤍'; btn.classList.remove('activo'); }
-  else { favoritos.add(nombre); btn.textContent='❤️'; btn.classList.add('activo'); toast('Guardado en favoritos ❤️'); }
-}
-function agregar(nombre,precio){
-  let existe = carrito.find(x=>x.nombre===nombre);
-  if(existe) existe.cant++;
-  else carrito.push({nombre,precio,cant:1});
-  actualizar();
-  toast(nombre + ' agregado 🛒');
-}
-function cambiar(nombre,delta){
-  let item = carrito.find(x=>x.nombre===nombre);
-  if(!item) return;
-  item.cant += delta;
-  if(item.cant<=0) carrito = carrito.filter(x=>x.nombre!==nombre);
-  actualizar();
-}
-function vaciar(){ carrito=[]; actualizar(); }
-function actualizar(){
-  let lista=document.getElementById('lista');
-  let vacio=document.getElementById('vacio');
-  let btn=document.getElementById('btnWsp');
-  let totalEl=document.getElementById('total');
-  document.getElementById('cant').textContent = carrito.reduce((s,x)=>s+x.cant,0);
-  lista.innerHTML='';
-  let total=0;
-  if(carrito.length===0){ vacio.style.display='block'; btn.style.display='none'; totalEl.textContent=''; }
-  else{
-    vacio.style.display='none'; btn.style.display='inline-block';
-    carrito.forEach(p=>{
-      total += p.precio * p.cant;
-      let li=document.createElement('li');
-      li.innerHTML = `<span>${p.cant} x ${p.nombre}</span><span><button onclick="cambiar('${p.nombre}',-1)">-</button> <button onclick="cambiar('${p.nombre}',1)">+</button></span>`;
-      lista.appendChild(li);
-    });
-    totalEl.textContent = 'Total: $' + total.toLocaleString('es-AR');
-    let texto = 'Hola Vainilla! Quiero pedir:%0A' + carrito.map(p=>'- '+p.cant+' x '+p.nombre+' $'+(p.precio*p.cant)).join('%0A') + '%0A Total: $'+total;
-    btn.href = 'https://wa.me/5492610000000?text=' + texto;
-  }
-}
-function toast(msg){
-  let t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('mostrar');
-  setTimeout(()=>t.classList.remove('mostrar'),1800);
-}
+function filtrar(cat,btn){filtroActual=cat;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');mostrar();}
+function buscar(){mostrar();}
+function fav(n,btn){if(favoritos.has(n)){favoritos.delete(n);btn.textContent='🤍';btn.classList.remove('activo');}else{favoritos.add(n);btn.textContent='❤️';btn.classList.add('activo');toast('Guardado ❤️');}}
+function agregar(n,precio){let e=carrito.find(x=>x.nombre===n);if(e)e.cant++;else carrito.push({nombre:n,precio,cant:1});actualizar();toast(n+' agregado 🛒');}
+function cambiar(n,d){let it=carrito.find(x=>x.nombre===n);if(!it)return;it.cant+=d;if(it.cant<=0)carrito=carrito.filter(x=>x.nombre!==n);actualizar();}
+function vaciar(){carrito=[];actualizar();}
+function actualizar(){let lista=document.getElementById('lista');let vacio=document.getElementById('vacio');let btn=document.getElementById('btnWsp');let totalEl=document.getElementById('total');document.getElementById('cant').textContent=carrito.reduce((s,x)=>s+x.cant,0);lista.innerHTML='';let total=0;if(carrito.length===0){vacio.style.display='block';btn.style.display='none';totalEl.textContent='';}else{vacio.style.display='none';btn.style.display='inline-block';carrito.forEach(p=>{total+=p.precio*p.cant;let li=document.createElement('li');li.innerHTML=`<span>${p.cant} x ${p.nombre}</span><span><button onclick="cambiar('${p.nombre}',-1)">-</button> <button onclick="cambiar('${p.nombre}',1)">+</button></span>`;lista.appendChild(li);});totalEl.textContent='Total: $'+total.toLocaleString('es-AR');let texto='Hola Vainilla! Quiero pedir:%0A'+carrito.map(p=>'- '+p.cant+' x '+p.nombre).join('%0A')+'%0A Total: $'+total;btn.href='https://wa.me/5492610000000?text='+texto;}}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('mostrar');setTimeout(()=>t.classList.remove('mostrar'),1800);}
 mostrar();
 </script>
 </body>
